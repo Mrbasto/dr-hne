@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Theoretisches Schulprojekt: Solar-Glasfaser Drohne von LFS. Konzept für sichere Datenübertragung und Langstreckenüberwachung." />
+  <title>LFS Solar-Glasfaser Drohne</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", Arial, sans-serif;
+      color: #edf8ff;
+      background: radial-gradient(circle at 20% 0%, rgba(0,217,255,.14), transparent 28rem), linear-gradient(135deg, #070b0f 0%, #101820 55%, #06090c 100%);
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .25;
+      background-image: linear-gradient(rgba(139,225,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(139,225,255,.06) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: linear-gradient(to bottom, black, transparent 88%);
+    }
+    h1, h2, h3 { font-family: "Rajdhani", Arial, sans-serif; text-transform: uppercase; margin: 0; }
+    h1 { max-width: 820px; font-size: clamp(3.3rem, 9vw, 8rem); line-height: .84; letter-spacing: -.055em; text-shadow: 0 0 48px rgba(0,220,255,.18); }
+    h2 { font-size: clamp(2rem, 5vw, 4.2rem); line-height: .95; letter-spacing: -.04em; }
+    h3 { font-size: 1.35rem; }
+    p { color: #c4d4db; line-height: 1.72; }
+    a { color: inherit; }
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem clamp(1rem, 4vw, 3.5rem);
+      background: linear-gradient(180deg, rgba(5,9,12,.9), rgba(5,9,12,.55));
+      border-bottom: 1px solid rgba(132,225,255,.18);
+      backdrop-filter: blur(18px);
+    }
+    .brand { text-decoration: none; display: flex; gap: .8rem; align-items: baseline; }
+    .brand strong { font-family: "Rajdhani"; font-size: 1.65rem; letter-spacing: .08em; }
+    .brand span { color: #8bb5c4; font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; }
+    .nav { display: flex; gap: 2rem; }
+    .nav a { text-decoration: none; color: #c7d7dd; font-family: "Rajdhani"; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .nav a:hover { color: #7de8ff; text-shadow: 0 0 18px rgba(0,220,255,.55); }
+    .hero {
+      position: relative; min-height: 100vh; display: grid; grid-template-columns: minmax(0,1fr) minmax(280px,410px); align-items: end; gap: 2rem;
+      padding: clamp(7rem,12vw,11rem) clamp(1rem,5vw,5rem) clamp(3rem,7vw,5rem);
+      isolation: isolate;
+    }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: -3; background: url("https://d2xsxph8kpxj0f.cloudfront.net/310519663612498834/BhnNEPAmFiU4ht3eFWo7AA/lfs-hero-solar-fiber-drone-DudAjCtTFUPr7JAEiDhSV9.webp") center/cover no-repeat; filter: saturate(.96) contrast(1.06); }
+    .hero::after { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(90deg, rgba(4,7,10,.95), rgba(4,7,10,.72) 38%, rgba(4,7,10,.22) 78%), linear-gradient(0deg, #070b0f, rgba(7,11,15,.06) 46%, rgba(7,11,15,.82)); }
+    .eyebrow, .kicker { font-family: "Rajdhani"; color: #80eaff; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .lead { max-width: 660px; margin: 1.6rem 0 0; font-size: clamp(1rem,1.7vw,1.24rem); }
+    .actions { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 2.2rem; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; min-height: 3.2rem; padding: 0 1.25rem; font-family: "Rajdhani"; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; text-decoration: none; transition: .18s; }
+    .btn-primary { color: #061015; background: #78eaff; box-shadow: 0 0 30px rgba(0,220,255,.32); }
+    .btn-secondary { border: 1px solid rgba(120,234,255,.38); background: rgba(9,16,21,.46); }
+    .btn:hover { transform: translateY(-2px); }
+    .panel, .card, .mission-card {
+      border: 1px solid rgba(135,222,255,.22);
+      background: linear-gradient(135deg, rgba(11,18,23,.84), rgba(13,24,31,.54));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 24px 80px rgba(0,0,0,.28);
+      backdrop-filter: blur(18px);
+    }
+    .panel { padding: 1.35rem; }
+    .panel dl { margin: 1rem 0 0; }
+    .panel div { display: grid; grid-template-columns: .75fr 1fr; gap: 1rem; padding: .75rem 0; border-top: 1px solid rgba(132,225,255,.14); }
+    .panel dt { color: #7c919a; text-transform: uppercase; letter-spacing: .1em; font-size: .74rem; }
+    .panel dd { margin: 0; font-weight: 700; }
+    section { padding: clamp(4.5rem,9vw,8rem) clamp(1rem,5vw,5rem); }
+    .grid { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(280px,.65fr); gap: clamp(1.5rem,4vw,4rem); align-items: start; }
+    .note { margin-top: 4rem; padding: 1.35rem; }
+    .features { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1px; margin-top: 3.5rem; background: rgba(132,225,255,.18); border: 1px solid rgba(132,225,255,.18); }
+    .card { padding: 1.35rem; border: 0; background: rgba(9,15,20,.84); }
+    .card:hover { background: rgba(14,28,35,.96); transform: translateY(-4px); transition: .18s; }
+    .fiber { min-height: 520px; display: grid; grid-template-columns: 1fr minmax(280px,430px); align-items: end; gap: 2rem; background: linear-gradient(90deg, rgba(5,10,14,.94), rgba(5,10,14,.62)), url("https://d2xsxph8kpxj0f.cloudfront.net/310519663612498834/BhnNEPAmFiU4ht3eFWo7AA/lfs-fiber-data-trail-863LseHfkiW5ikKoRVvTj6.webp") center/cover; border-block: 1px solid rgba(132,225,255,.18); }
+    .metrics { display: grid; gap: .8rem; }
+    .metrics div { padding: 1.1rem 1.2rem; border-left: 3px solid #78eaff; background: rgba(5,10,14,.68); }
+    .metrics strong { display: block; font-family: "Rajdhani"; font-size: 2rem; }
+    .specs { background: linear-gradient(rgba(7,11,14,.92), rgba(7,11,14,.96)), url("https://d2xsxph8kpxj0f.cloudfront.net/310519663612498834/BhnNEPAmFiU4ht3eFWo7AA/lfs-blueprint-panel-Gkg5G4bhF6LQ5uZMBau3dQ.webp") center/cover; }
+    .spec-layout { display: grid; grid-template-columns: minmax(0,.9fr) minmax(320px,1.1fr); gap: clamp(2rem,5vw,5rem); }
+    .spec-table { border: 1px solid rgba(132,225,255,.24); background: rgba(7,13,17,.74); }
+    .spec-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: .9rem 1rem; border-bottom: 1px solid rgba(132,225,255,.12); }
+    .spec-row span { color: #8ea6b1; text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; }
+    .spec-row strong { color: #f4fbff; }
+    .mission { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(280px,.9fr); gap: 1.2rem; }
+    .mission-card { padding: clamp(1.4rem,3vw,2.4rem); }
+    .use-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+    .use-list li { padding: .85rem 1rem; border: 1px solid rgba(132,225,255,.16); background: rgba(10,18,23,.7); }
+    .benefit { padding: .9rem 0; border-top: 1px solid rgba(132,225,255,.14); color: #d8edf5; }
+    .closing { max-width: 980px; margin: 0 auto; }
+    footer { display: flex; justify-content: space-between; gap: 1rem; padding: 1.2rem clamp(1rem,5vw,5rem); color: #7f98a3; border-top: 1px solid rgba(132,225,255,.16); }
+    @media (max-width: 980px) { .hero, .grid, .fiber, .spec-layout, .mission { grid-template-columns: 1fr; } .features { grid-template-columns: repeat(2,1fr); } .note { margin-top: 0; } }
+    @media (max-width: 720px) { .topbar { position: absolute; } .brand span, .nav { display: none; } .features, .use-list { grid-template-columns: 1fr; } .spec-row { grid-template-columns: 1fr; } footer { flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a class="brand" href="#start"><strong>LFS</strong><span>Longrange Fiber Systems</span></a>
+    <div class="nav"><a href="#produkt">Produkt</a><a href="#technik">Technik</a><a href="#einsatz">Einsatz</a></div>
+  </nav>
+
+  <header id="start" class="hero">
+    <div>
+      <p class="eyebrow">Theoretisches Schulprojekt · Produktkonzept</p>
+      <h1>Solar-Glasfaser Drohne</h1>
+      <p class="lead">Die LFS-Drohne ist ein theoretisches Langstreckenfluggerät für sichere Datenübertragung, effiziente Überwachung und nachhaltige Infrastrukturaufgaben. Solarenergie, Leichtbauweise und Glasfaser-Tether werden zu einem präzisen Zukunftskonzept verbunden.</p>
+      <div class="actions"><a class="btn btn-primary" href="#technik">Technische Daten ansehen</a><a class="btn btn-secondary" href="#produkt">Produktidee verstehen</a></div>
+    </div>
+    <aside class="panel">
+      <p class="kicker">Produktprofil</p>
+      <dl>
+        <div><dt>Firma</dt><dd>LFS</dd></div>
+        <div><dt>System</dt><dd>Solar + Glasfaser</dd></div>
+        <div><dt>Ziel</dt><dd>Langstreckenübertragung</dd></div>
+        <div><dt>Status</dt><dd>theoretisches Konzept</dd></div>
+      </dl>
+    </aside>
+  </header>
+
+  <section id="produkt">
+    <p class="kicker">01 · Produktbeschreibung</p>
+    <div class="grid">
+      <div>
+        <h2>Entwickelt für Reichweite, Kontrolle und verantwortungsvolle Nutzung.</h2>
+        <p>Die Solar-Glasfaser Drohne von <strong>LFS</strong> ist als theoretisches Spezialprodukt für Aufgaben gedacht, bei denen stabile Kommunikation wichtiger ist als hohe Geschwindigkeit. Die großen Tragflächen erzeugen über Solarzellen zusätzliche Energie, während ein leichter Carbon-Aufbau die Effizienz des Flugs verbessert.</p>
+        <p>Der besondere Kern des Konzepts ist der <strong>Glasfaser-Tether</strong>. Über diese robuste Verbindung können Steuerdaten und Sensordaten mit hoher Bandbreite übertragen werden. Dadurch eignet sich die Drohne besonders für Einsätze, bei denen Funkverbindungen unsicher, gestört oder nicht erlaubt sind.</p>
+      </div>
+      <div class="panel note">
+        <h3>Nicht für den Mehrverbrauch</h3>
+        <p>Das Produkt ist nicht als Konsum-Gadget gedacht. Im Schulprojekt steht die Idee im Vordergrund, Technik gezielt für Überwachung kritischer Infrastruktur, Umweltforschung und sichere Kommunikation einzusetzen.</p>
+      </div>
+    </div>
+    <div class="features">
+      <article class="card"><h3>Solarzellen</h3><p>Monokristalline Solarflächen unterstützen den Langzeitbetrieb und reduzieren den externen Energiebedarf.</p></article>
+      <article class="card"><h3>Glasfaser-Tether</h3><p>Eine stabile Kabelverbindung ermöglicht schnelle Datenübertragung und störungsarme Steuerung.</p></article>
+      <article class="card"><h3>Sichere Verbindung</h3><p>Im Konzept ist die Datenleitung abhörsicherer und weniger anfällig gegenüber Funkstörungen.</p></article>
+      <article class="card"><h3>Nachhaltige Idee</h3><p>Die Drohne ist als Infrastrukturwerkzeug gedacht, nicht als Konsumprodukt für unnötige Einsätze.</p></article>
+    </div>
+  </section>
+
+  <section class="fiber">
+    <div>
+      <p class="kicker">02 · Glasfaser-Verbindung</p>
+      <h2>Eine Datenleitung statt unsicherer Funkabhängigkeit.</h2>
+      <p>Im theoretischen LFS-Konzept liefert die Glasfaserleitung eine sehr hohe Datenrate und bleibt unabhängig von Funkfrequenzen. Das ist besonders relevant für kritische Anwendungen, bei denen Signalverluste, Störungen oder Manipulationen vermieden werden sollen.</p>
+    </div>
+    <div class="metrics">
+      <div><strong>100+ km</strong><span>mögliche Tether-Reichweite</span></div>
+      <div><strong>0 Funklast</strong><span>bei kabelgebundener Datenführung</span></div>
+      <div><strong>24–72 h</strong><span>theoretische Flugdauer</span></div>
+    </div>
+  </section>
+
+  <section id="technik" class="specs">
+    <p class="kicker">03 · Technische Daten</p>
+    <div class="spec-layout">
+      <div><h2>Technische Übersicht der LFS-Drohne.</h2><p>Die folgenden Werte sind realistische, aber theoretische Annahmen für das Schulprojekt. Sie helfen dabei, das Produkt glaubwürdig zu beschreiben, ohne zu behaupten, dass es bereits ein echtes Serienprodukt ist.</p></div>
+      <div class="spec-table">
+        <div class="spec-row"><span>Spannweite</span><strong>ca. 8,5 m</strong></div>
+        <div class="spec-row"><span>Länge</span><strong>ca. 2,6 m</strong></div>
+        <div class="spec-row"><span>Gewicht</span><strong>ca. 18 kg</strong></div>
+        <div class="spec-row"><span>Antrieb</span><strong>elektrisch, bürstenlos</strong></div>
+        <div class="spec-row"><span>Energie</span><strong>Solarzellen + Akku</strong></div>
+        <div class="spec-row"><span>Flugdauer</span><strong>24–72+ Stunden</strong></div>
+        <div class="spec-row"><span>Reichweite Tether</span><strong>bis 100+ km theoretisch</strong></div>
+        <div class="spec-row"><span>Datenübertragung</span><strong>Glasfaser, hohe Bandbreite</strong></div>
+        <div class="spec-row"><span>Einsatzhöhe</span><strong>1.000–3.000 m</strong></div>
+        <div class="spec-row"><span>Windresistenz</span><strong>bis 60 km/h</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="einsatz" class="mission">
+    <div class="mission-card">
+      <p class="kicker">04 · Einsatzbereiche</p>
+      <h2>Für Aufgaben, bei denen Ausdauer und sichere Daten zählen.</h2>
+      <p>Die LFS-Drohne kann theoretisch dort eingesetzt werden, wo große Flächen beobachtet oder Daten zuverlässig übertragen werden müssen. Sie verbindet die Ausdauer eines Solarfluggeräts mit der Stabilität einer kabelgebundenen Glasfaserverbindung.</p>
+      <ul class="use-list"><li>Langstreckenüberwachung</li><li>Grenz- und Küstenkontrolle</li><li>Infrastrukturprüfung</li><li>Forschung und Umweltmonitoring</li><li>Sichere Kommunikationsverbindung</li></ul>
+    </div>
+    <div class="mission-card">
+      <h3>Glasfaser-Vorteile</h3>
+      <div class="benefit">Hohe Datenrate für Sensorik und Steuerung</div>
+      <div class="benefit">Abhörsicherer als offene Funkverbindungen</div>
+      <div class="benefit">Geringere Signalverluste über lange Strecken</div>
+      <div class="benefit">Geeignet für kritische Infrastruktur</div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <h2>Fazit für das Schulprojekt</h2>
+    <p>Die Solar-Glasfaser Drohne von LFS ist ein theoretisches Produktkonzept, das Nachhaltigkeit, sichere Kommunikation und Langstreckenüberwachung miteinander kombiniert. Die Webseite zeigt, wie ein technisches Produkt professionell beschrieben und visuell präsentiert werden kann.</p>
+  </section>
+
+  <footer><span>LFS · Solar-Glasfaser Drohne</span><span>Schulprojekt · theoretisches Produktkonzept</span></footer>
+</body>
+</html>
+</html>
